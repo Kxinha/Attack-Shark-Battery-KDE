@@ -97,8 +97,11 @@ Two things about that rule are worth knowing if you ever edit it:
 ## Install
 
 ```sh
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/Kxinha/Attack-Shark-Battery-KDE/main/install-online.sh | bash
 ```
+
+From a clone, `./install.sh` does the same. Updates after that come from the tray
+menu: *Update to* downloads the new version, checks it and installs it.
 
 Per-user; the only step that needs root is the udev rule, and it asks once.
 Then start it:
@@ -133,7 +136,8 @@ Everything applies as you change it, with a live preview of the real icon.
 * Python 3.10+ and PySide6
 * An Attack Shark mouse on the `1d57:fa60` receiver
 
-Nothing in this app touches the network.
+The only thing it asks the network is whether there is a new version, once a
+day. *Check for updates every day* in the menu turns that off.
 
 ## Licence
 
