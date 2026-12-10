@@ -11,7 +11,8 @@ from PySide6.QtCore import QTimer
 from PySide6.QtGui import QAction, QActionGroup, QGuiApplication
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
-from . import __version__, effects, eta, icons, prefs, shapes, sounds
+from . import (__version__, effects, eta, icons, prefs, selfupdate, shapes,
+               sounds, updater)
 from .config import Config
 from .mouse import MouseMonitor, Reading
 
@@ -45,6 +46,12 @@ class Tray(QSystemTrayIcon):
         self._was_status = ""
         self._full_since = 0.0
 
+        self.updater = updater.Updater(
+            self, name=APP_NAME, package="attack-shark-battery-kde",
+            launcher="", version=__version__,
+            github="Kxinha/Attack-Shark-Battery-KDE",
+            gitlab="kxinha/Attack-Shark-Battery-KDE", tray=self,
+            script="install.sh")
         self._build_menu()
         self.activated.connect(self._on_activated)
         self.messageClicked.connect(self.open_preferences)
@@ -160,6 +167,7 @@ class Tray(QSystemTrayIcon):
         self.act_boot.setChecked(self.autostart_enabled())
         self.act_boot.triggered.connect(self._toggle_autostart)
         self.menu.addAction(self.act_boot)
+        self.updater.add_to(self.menu)
 
         act_quit = QAction("Quit", self.menu)
         act_quit.triggered.connect(QApplication.quit)
@@ -502,4 +510,6 @@ def main() -> int:
         return 1
 
     tray = Tray()  # noqa: F841 - precisa continuar referenciado
-    return app.exec()
+    code = app.exec()
+    selfupdate.restart_if_wanted()
+    return code
