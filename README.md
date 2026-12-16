@@ -134,7 +134,7 @@ Everything applies as you change it, with a live preview of the real icon.
 * Linux with a StatusNotifierItem tray (KDE Plasma, or GNOME with the
   AppIndicator extension)
 * Python 3.10+ and PySide6
-* An Attack Shark mouse on the `1d57:fa60` receiver
+* An Attack Shark mouse on the `1d57:fa60` receiver (frames `03 E5 40`, and `03 24 41` from the V6, added by @Johanlr)
 
 The only thing it asks the network is whether there is a new version, once a
 day. *Check for updates every day* in the menu turns that off.
