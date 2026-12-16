@@ -10,6 +10,9 @@ nada. O que existe e um canal proprietario na interface vendor do dongle
              |  +-- nivel da bateria, 0..100 (%)
              +----- estado: 01 = na bateria, 03 = carregando
 
+O Attack Shark V6 manda o mesmo quadro com cabecalho `03 24 41`
+(contribuicao do Johanlr, PR #2).
+
 Como isso foi estabelecido, para quem for mexer aqui depois:
 
   * o valor satura exatamente em 0x64 = 100, o que fixa a escala em porcento;
